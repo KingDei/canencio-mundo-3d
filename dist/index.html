@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101e30"><meta name="description" content="Explora una clínica 3D con el avatar del Dr. Canencio. Simulación interactiva de atención y acompañamiento.">
+  <title>Dr. Canencio · Clínica 3D</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23101e30'/%3E%3Cpath d='M17 9h6v8h8v6h-8v8h-6v-8H9v-6h8z' fill='%238ce5cf'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="world" aria-label="Clínica tridimensional interactiva"></div>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brandmark">C<span>+</span></span><div><strong>DR. CANENCIO</strong><span>CLÍNICA VIRTUAL / 3D</span></div></div>
+    <div class="header-center"><span class="live-dot"></span> Un espacio para cuidar</div>
+    <div class="top-actions"><button id="quick-store" class="icon-button" title="Abrir productos y obsequios">Catálogo</button><button id="sound" class="icon-button" aria-pressed="false" title="Activar voz del navegador">Voz <span>OFF</span></button><button id="fullscreen" class="icon-button" title="Pantalla completa">⛶</button></div>
+  </header>
+  <main class="interface">
+    <aside class="panel">
+      <div class="eyebrow">EL RECORRIDO DEL CUIDADO</div>
+      <h1>Una clínica.<br>Muchas historias.</h1>
+      <p class="intro">Acompaña al doctor en una jornada de atención.</p>
+      <div class="doctor-card"><div class="portrait"><img src="./assets/dr-canencio.png" alt="Referencia visual del Dr. Canencio"></div><div><strong>Dr. Canencio</strong><span>Avatar estilizado</span></div><span class="doctor-badge">+</span></div>
+      <div class="panel-rule"></div>
+      <div class="section-heading"><span>PACIENTES DE LA ESCENA</span><span id="counter">0 / 6</span></div>
+      <div id="patients" class="patients"></div>
+      <div class="activity"><div class="activity-top"><span id="activity-label">Preparando recorrido</span><span id="activity-step">01</span></div><strong id="activity-title">Bienvenidos a la clínica</strong><div class="track"><div id="progress"></div></div><p id="activity-copy">El doctor iniciará su primera visita.</p></div>
+      <button id="attend" class="attend">Atender al siguiente paciente <span>↗</span></button>
+      <button id="open-store" class="store-open">Productos y obsequios <span>11 productos ↗</span></button>
+      <div class="scene-note">Personajes y entregas ficticios.<br>Simulación visual, sin indicaciones médicas.</div>
+    </aside>
+    <div class="scene-heading"><span class="eyebrow">MUNDO 01</span><h2>El arte de acompañar.</h2><p>Bienvenida · Valoración · Cuidado · Recuperación</p></div>
+    <div class="view-controls" aria-label="Controles de cámara"><button data-view="general" class="active" title="Vista general">Clínica</button><button data-view="near" title="Acercar la cámara al doctor">Seguir</button><button data-view="shop" title="Ver el módulo de productos">Tienda</button><button id="night" aria-pressed="false" title="Cambiar iluminación">☾</button></div>
+    <div id="labels"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div class="bottom-bar"><div class="mode-group"><button id="auto" class="selected" aria-pressed="true"><span>▶</span> Recorrido automático</button><button id="manual" aria-pressed="false"><span>⌘</span> Explorar</button></div><button id="pause" class="secondary" aria-pressed="false">Pausar</button><button id="reset" class="secondary" title="Reiniciar toda la escena">↺ Reiniciar</button></div>
+    <div class="help"><span class="mouse-icon">↔</span> Arrastra para girar <i>·</i> Rueda para acercar <i>·</i> <span id="move-help">Activa Explorar para caminar</span></div>
+    <div class="dpad" id="dpad" aria-label="Mover al doctor"><button data-key="w" aria-label="Caminar adelante">↑</button><div><button data-key="a" aria-label="Caminar a la izquierda">←</button><button data-key="s" aria-label="Caminar atrás">↓</button><button data-key="d" aria-label="Caminar a la derecha">→</button></div></div>
+  </main>
+  <dialog id="store-dialog" aria-labelledby="store-title">
+    <div class="store-header"><div><span class="eyebrow">EL DETALLE DE ACOMPAÑAR</span><h2 id="store-title">Productos y obsequios</h2></div><button id="close-store" aria-label="Cerrar catálogo">✕</button></div>
+    <p class="store-intro"><strong>Cenaida · Cajera y encargada de ventas.</strong> Elige un producto y un cliente; Cenaida preparará la venta. El doctor entrega los obsequios.</p>
+    <div class="store-grid"><div class="catalog-area"><div class="catalog-label">CATÁLOGO DEL BROCHURE <span>11 productos</span></div><div id="catalog"></div></div>
+    <div class="order-area"><div class="chosen-product"><button id="inspect-product" class="inspect-product" title="Ampliar el producto seleccionado"><img id="chosen-image" alt=""><span>⊕ Ver etiquetas y detalles</span></button><span id="chosen-page"></span><h3 id="chosen-name"></h3><p id="chosen-form"></p></div>
+      <label for="recipient">Cliente de la escena</label><select id="recipient"></select><div id="loyalty" class="loyalty"></div>
+      <p class="store-note">El brochure no especifica precios. Cada acción representa una unidad y no genera cobros reales.</p>
+      <button id="sell" class="sell-button">Vender con Cenaida · simulación</button><button id="gift" class="gift-button">Regalar por fidelidad</button><p id="order-message" role="status"></p>
+    </div></div>
+    <div class="store-footer"><span id="sales-count">0 ventas · 0 obsequios</span><span>Fidelidad del juego: 3 visitas o más.</span></div>
+    <details class="ledger"><summary>Historial de entregas de esta sesión</summary><ol id="transactions"><li>Todavía no hay entregas.</li></ol></details>
+  </dialog>
+  <dialog id="product-detail" aria-labelledby="detail-title">
+    <div class="detail-header"><div><span class="eyebrow">VISTA DE PRODUCTO</span><h2 id="detail-title"></h2><p id="detail-caption"></p></div><button id="close-detail" aria-label="Cerrar detalle del producto">✕</button></div>
+    <div class="detail-controls"><label for="detail-zoom">Ampliación</label><button id="zoom-out" aria-label="Reducir ampliación">−</button><input type="range" id="detail-zoom" min="100" max="300" step="25" value="100"><button id="zoom-in" aria-label="Aumentar ampliación">+</button><output id="zoom-value" for="detail-zoom">100%</output><button id="zoom-reset">Ajustar</button></div>
+    <div id="detail-stage" tabindex="0" aria-label="Fotografía ampliada. Desplázate para recorrerla."><div id="detail-canvas"><img id="detail-image" alt=""></div></div>
+    <div id="detail-variants" aria-label="Presentaciones individuales del producto"></div>
+    <p class="detail-hint">Amplía con + y desplázate sobre la fotografía para ver la etiqueta. Imágenes originales del brochure; la nitidez depende del archivo de origen.</p>
+  </dialog>
+  <div id="loading"><span class="loader"></span><strong>Abriendo la clínica…</strong><p>Preparando el mundo del Dr. Canencio</p></div>
+  <div id="error" hidden><h2>No se pudo abrir el mundo 3D</h2><p>Prueba con un navegador actualizado y la aceleración gráfica activada.</p><button onclick="location.reload()">Volver a intentar</button></div>
+  <script>window.addEventListener('error',function(e){if(e.error||e.target.tagName==='SCRIPT'){document.getElementById('loading').style.display='none';document.getElementById('error').hidden=false;}},true);</script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
