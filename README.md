@@ -2,6 +2,78 @@
 
 Simulación 3D en español con Three.js 0.170.0 incluido localmente. El avatar del doctor es estilizado. Las visitas y transacciones son ficticias y no constituyen instrucciones médicas.
 
+## Tecnologías utilizadas
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Three.js 0.170.0](https://img.shields.io/badge/Three.js-0.170.0-000000?style=flat-square&logo=threedotjs&logoColor=white)
+![WebGL](https://img.shields.io/badge/WebGL-990000?style=flat-square&logo=webgl&logoColor=white)
+![Python 3](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
+
+**Arquitectura actual:** aplicación web estática con lógica y gráficos ejecutados en el navegador. Python sirve los archivos durante la ejecución local. No hay backend de negocio ni base de datos.
+
+### Arquitectura visual
+
+```mermaid
+flowchart TB
+    server["Servidor estático HTTP · Python en ejecución local"]
+    subgraph browser["Navegador del usuario"]
+        ui["Interfaz · HTML5 y CSS3"]
+        logic["Lógica de la simulación · JavaScript · app.js"]
+        catalog["Catálogo fijo · catalog.js e imágenes"]
+        graphics["Mundo 3D · Three.js y WebGL"]
+        voice["Voz sintética · Web Speech API"]
+        state["Estado temporal en memoria · Visitas y entregas"]
+        ui -->|"Acciones del usuario"| logic
+        logic -->|"Actualiza la interfaz"| ui
+        catalog -->|"Productos y fotografías"| logic
+        logic -->|"Dibuja y anima"| graphics
+        logic -->|"Lee textos programados"| voice
+        logic <-->|"Consulta y actualiza"| state
+    end
+    server -->|"Entrega los archivos de dist"| ui
+    classDef frontend fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e;
+    classDef engine fill:#dcfce7,stroke:#15803d,color:#14532d;
+    classDef data fill:#fef3c7,stroke:#b45309,color:#78350f;
+    classDef infrastructure fill:#f1f5f9,stroke:#475569,color:#0f172a;
+    class ui,logic frontend;
+    class graphics,voice engine;
+    class catalog,state data;
+    class server infrastructure;
+```
+
+### Tecnologías y su uso en el proyecto
+
+| Área | Tecnología | Descripción y uso concreto | Archivo de referencia |
+| --- | --- | --- | --- |
+| Frontend · estructura | **HTML5** | Define la interfaz: panel de pacientes, controles, catálogo y ventanas de detalle mediante elementos `dialog`. | [index.html](dist/index.html) |
+| Frontend · presentación | **CSS3** | Diseña la interfaz con Flexbox, Grid y media queries para adaptar los controles a distintos tamaños de pantalla. Incluye estilos para la preferencia de movimiento reducido. | [style.css](dist/style.css) |
+| Frontend · programación | **JavaScript con módulos ES** | Implementa el recorrido del doctor, los perfiles de pacientes, la atención, las ventas de Cenaida, los obsequios y el visor con zoom. Manipula el DOM directamente. | [app.js](dist/app.js) |
+| Motor gráfico | **Three.js 0.170.0** | Construye la escena mediante geometrías, materiales, luces, sombras y una cámara ortográfica. Los personajes y envases se generan con código. La biblioteca está incluida en el repositorio. | [app.js](dist/app.js) · [three.module.js](dist/vendor/three.module.js) |
+| Renderizado | **WebGL, a través de Three.js** | Dibuja la clínica 3D utilizando la aceleración gráfica del navegador mediante `THREE.WebGLRenderer`. | [app.js](dist/app.js) |
+| Animación e interacción | **APIs del navegador** | `requestAnimationFrame` actualiza la escena; los eventos de teclado y puntero permiten caminar, girar la cámara y seleccionar elementos. | [app.js](dist/app.js) |
+| Voz | **Web Speech API** | `speechSynthesis` y `SpeechSynthesisUtterance` reproducen mensajes programados en español. Prioriza una voz `es-CO` cuando está disponible. | [app.js](dist/app.js) |
+| Servidor local | **Python 3 · biblioteca estándar** | `ThreadingHTTPServer` y `SimpleHTTPRequestHandler` sirven `dist/` en `127.0.0.1`; `webbrowser` abre el juego. No procesa la lógica de ventas ni de pacientes. | [iniciar.py](iniciar.py) |
+| Catálogo y recursos | **Objetos JavaScript, PNG y JPG** | El arreglo `CATALOG` define los 11 productos, sus presentaciones, páginas del brochure y rutas a fotografías. Los precios permanecen en `null` porque no se aportaron. | [catalog.js](dist/catalog.js) · [productos](dist/assets/products) |
+| Tipografía | **Google Fonts: DM Sans y Manrope** | Aporta las familias tipográficas de la interfaz mediante una importación CSS. Hay fuentes alternativas si el servicio no está disponible. | [style.css](dist/style.css) |
+| Integración opcional | **WebMCP · `document.modelContext`** | Registra herramientas para consultar el estado, controlar la simulación e iniciar entregas únicamente cuando el navegador expone esa API. Su funcionamiento en un navegador compatible está pendiente de validación. | [app.js](dist/app.js) |
+| Versionado | **Git y GitHub** | Conservan el código, los recursos y el historial de cambios de este repositorio. | [Repositorio](https://github.com/KingDei/canencio-mundo-3d) |
+
+### Backend y base de datos
+
+| Componente | Estado actual | Implicación |
+| --- | --- | --- |
+| Backend de negocio | **No implementado** | La atención, las reglas de fidelidad y las entregas se resuelven en el navegador. |
+| API de negocio | **No implementada** | No hay endpoints para registrar pacientes, inventarios o pagos. |
+| Base de datos | **No implementada** | No se utiliza MySQL, PostgreSQL, SQLite ni otro motor de BD. |
+| Persistencia local | **No implementada** | No se utiliza `localStorage`, `sessionStorage` ni IndexedDB. |
+| Estado de la simulación | **Memoria JavaScript** | Las visitas y transacciones simuladas se pierden al recargar la página. |
+| Datos del catálogo | **Archivo estático** | Los productos se modifican editando `dist/catalog.js` y sus imágenes. |
+
+La voz es síntesis del navegador y los personajes siguen reglas programadas; no hay un modelo conversacional de IA conectado. La aplicación se ejecuta sin npm, compilación ni claves de API.
+
 ## Actualización del 26 de septiembre de 2026
 
 - Nuevo módulo 3D de productos con estantes, mostrador y entrega animada.
