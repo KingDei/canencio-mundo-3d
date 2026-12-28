@@ -2,6 +2,25 @@
 
 Simulación 3D en español con Three.js 0.170.0 incluido localmente. El avatar del doctor es estilizado. Las visitas y transacciones son ficticias y no constituyen instrucciones médicas.
 
+## Imágenes del videojuego
+
+### Vista general de la clínica
+
+![Vista general del videojuego: Dr. Canencio, seis pacientes, recepción y tienda atendida por Cenaida](docs/screenshots/clinica-3d.jpg)
+
+La escena reúne los consultorios, la sala de espera, la recepción y el módulo de productos con Cenaida. A la izquierda aparecen los seis perfiles de pacientes y, en la parte inferior, los controles del recorrido automático y la exploración.
+
+*Captura guardada de la versión 3 publicada del proyecto.*
+
+### Productos del catálogo interactivo
+
+| Ampolletas | Goteros |
+| --- | --- |
+| ![Fotografía de las ampolletas utilizada en el catálogo del juego](dist/assets/products/ampollas.jpg) | ![Fotografía de los goteros utilizada en el catálogo del juego](dist/assets/products/goteros.jpg) |
+| Tres presentaciones que pueden examinarse individualmente en el visor. | Seis presentaciones con fotografías individuales de sus envases. |
+
+Fotografías originales del brochure utilizadas dentro del juego. El catálogo permite seleccionar un producto y abrir su visor con ampliación del 100 al 300 %.
+
 ## Tecnologías utilizadas
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
